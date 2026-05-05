@@ -3,8 +3,16 @@ import SwiftData
 
 struct HomeView: View {
     @Environment(\.modelContext) private var context
+    @EnvironmentObject private var router: CaptureRouter
+
     @Query private var subjects: [Subject]
     @Query(sort: \Response.createdAt, order: .reverse) private var responses: [Response]
+
+    @State private var composerText: String = ""
+    @State private var showAudioCapture = false
+    @State private var showTextCapture = false
+    @State private var pendingPromptText: String? = nil
+    @State private var detailResponse: Response? = nil
 
     var body: some View {
         NavigationStack {
@@ -13,66 +21,142 @@ struct HomeView: View {
                 Divider()
                 ScrollView {
                     VStack(spacing: 24) {
-                        captureNowPlaceholder
+                        captureNowButton
+                        composer
                         if responses.isEmpty {
                             emptyState
                         } else {
                             recentStrip
                         }
                     }
-                    .padding(.top, 24)
+                    .padding(.top, 16)
                     .padding(.horizontal)
+                    .padding(.bottom, 32)
                 }
             }
+        }
+        .sheet(isPresented: $showAudioCapture, onDismiss: {
+            pendingPromptText = nil
+        }) {
+            if let subject = subjects.first {
+                NavigationStack {
+                    AudioCaptureView(
+                        subject: subject,
+                        promptText: pendingPromptText,
+                        customPromptText: pendingPromptText
+                    )
+                }
+            }
+        }
+        .sheet(isPresented: $showTextCapture, onDismiss: {
+            pendingPromptText = nil
+        }) {
+            if let subject = subjects.first {
+                NavigationStack {
+                    TextCaptureView(
+                        subject: subject,
+                        promptText: pendingPromptText,
+                        customPromptText: pendingPromptText
+                    )
+                }
+            }
+        }
+        .sheet(item: $detailResponse) { r in
+            NavigationStack {
+                ResponseDetailView(response: r)
+            }
+        }
+        .onChange(of: router.pending) { _, action in
+            handleRouter(action)
+        }
+        .onAppear {
+            handleRouter(router.pending)
         }
     }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if let subject = subjects.first {
-                Text(subject.displayName)
-                    .font(.title2).bold()
-                Text(lastCapturedString)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("Normal People")
-                    .font(.title2).bold()
-            }
+            Text(subjects.first?.displayName ?? "Normal People")
+                .font(.title2).bold()
+            Text(lastCapturedString)
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal)
         .padding(.vertical, 12)
     }
 
-    private var captureNowPlaceholder: some View {
-        VStack(spacing: 8) {
-            Circle()
-                .fill(Color.red.opacity(0.85))
-                .frame(width: 140, height: 140)
-                .overlay(
-                    VStack(spacing: 4) {
-                        Image(systemName: "mic.fill")
-                            .font(.system(size: 36))
-                            .foregroundStyle(.white)
-                        Text("CAPTURE NOW")
-                            .font(.caption).bold()
-                            .foregroundStyle(.white)
-                    }
-                )
-                .opacity(0.5)
-            Text("Wired in M2.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+    private var captureNowButton: some View {
+        Button {
+            pendingPromptText = nil
+            showAudioCapture = true
+        } label: {
+            VStack(spacing: 6) {
+                Circle()
+                    .fill(Color.red)
+                    .frame(width: 140, height: 140)
+                    .overlay(
+                        VStack(spacing: 4) {
+                            Image(systemName: "mic.fill")
+                                .font(.system(size: 36))
+                                .foregroundStyle(.white)
+                            Text("CAPTURE NOW")
+                                .font(.caption).bold()
+                                .foregroundStyle(.white)
+                        }
+                    )
+                Text("Tap to start audio")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
+        .buttonStyle(.plain)
+        .accessibilityLabel("Capture now, audio")
+    }
+
+    private var composer: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("What's happening, or what do you want to ask?")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            HStack(alignment: .top, spacing: 8) {
+                TextField(
+                    "e.g. ask Mom about Paris",
+                    text: $composerText,
+                    axis: .vertical
+                )
+                .lineLimit(1...3)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 12)
+                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
+
+                Button {
+                    askNow()
+                } label: {
+                    Image(systemName: "mic.circle.fill")
+                        .font(.system(size: 36))
+                        .foregroundStyle(composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? .secondary : .red)
+                }
+                .disabled(composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .accessibilityLabel("Ask now, audio")
+            }
+
+            HStack(spacing: 12) {
+                Button("Save as text") { saveAsText() }
+                    .disabled(composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Spacer()
+            }
+            .font(.callout)
+        }
     }
 
     private var emptyState: some View {
         VStack(spacing: 12) {
             Text("No captures yet.")
                 .font(.headline)
-            Text("In M2, hitting the button above will start an audio recording in two seconds. For now this screen just confirms onboarding worked and the schema is in place.")
+            Text("Hit the red button above to record. Or type a question and tap the mic to ask now.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -88,14 +172,22 @@ struct HomeView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(responses.prefix(5)) { r in
-                        VStack {
-                            Image(systemName: icon(for: r.modality))
-                                .font(.title)
-                            Text(r.modality.rawValue)
-                                .font(.caption2)
+                        Button {
+                            detailResponse = r
+                        } label: {
+                            VStack(spacing: 6) {
+                                Image(systemName: icon(for: r.modality))
+                                    .font(.title2)
+                                Text(shortCaption(r))
+                                    .font(.caption2)
+                                    .lineLimit(2)
+                                    .multilineTextAlignment(.center)
+                            }
+                            .frame(width: 92, height: 92)
+                            .padding(8)
+                            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
                         }
-                        .frame(width: 80, height: 80)
-                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -121,12 +213,52 @@ struct HomeView: View {
         case .thumbnail: return "photo"
         }
     }
-}
 
-#Preview {
-    HomeView()
-        .modelContainer(for: [
-            Subject.self, Session.self, Response.self, Media.self,
-            Tag.self, PromptTemplate.self, EngineState.self
-        ], inMemory: true)
+    private func shortCaption(_ r: Response) -> String {
+        if let custom = r.customPromptText, !custom.isEmpty { return custom }
+        if let text = r.textContent, !text.isEmpty { return text }
+        return r.modality.rawValue.capitalized
+    }
+
+    private func askNow() {
+        let text = composerText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        pendingPromptText = text
+        composerText = ""
+        showAudioCapture = true
+    }
+
+    private func saveAsText() {
+        let text = composerText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        pendingPromptText = nil
+        // For "save as text" we treat the composer text as the answer itself.
+        // (Use case: capturer is logging her own observation as a quick note.)
+        guard let subject = subjects.first else { return }
+        do {
+            _ = try CaptureService.saveText(
+                subject: subject,
+                text: text,
+                customPromptText: nil,
+                context: context
+            )
+            composerText = ""
+        } catch {
+            // Surface errors via the detail flow. Keeping HomeView quiet for now.
+            print("saveAsText failed: \(error)")
+        }
+    }
+
+    private func handleRouter(_ action: CaptureRouter.PendingAction?) {
+        guard let action else { return }
+        switch action {
+        case .openAudioCapture:
+            pendingPromptText = nil
+            showAudioCapture = true
+        case .openTextCapture:
+            pendingPromptText = nil
+            showTextCapture = true
+        }
+        router.clear()
+    }
 }

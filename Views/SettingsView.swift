@@ -58,6 +58,30 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                Section("Quick capture shortcuts") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Lock Screen widget", systemImage: "lock.iphone")
+                            .font(.headline)
+                        Text("Long press the Lock Screen, tap Customize, add Normal People → Capture now to a slot. Tap from Lock Screen to start audio capture.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Siri", systemImage: "waveform.circle")
+                            .font(.headline)
+                        Text("\"Hey Siri, start a Normal People capture.\" Or open the Shortcuts app and add the Start audio capture action.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Action Button (iPhone 15 Pro or later)", systemImage: "button.programmable")
+                            .font(.headline)
+                        Text("Settings → Action Button → Shortcut → pick \"Start audio capture.\" One press, recording starts.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
                 Section("About") {
                     LabeledContent("Version", value: appVersion)
                     LabeledContent("Build", value: appBuild)

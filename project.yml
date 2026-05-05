@@ -14,7 +14,6 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
-    GENERATE_INFOPLIST_FILE: YES
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
 
@@ -29,18 +28,33 @@ targets:
       - path: Services
       - path: Resources
         buildPhase: resources
+    dependencies:
+      - target: NormalPeopleWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.linhangren.NormalPeople
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
-        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Normal People records audio of your elder's stories. Audio stays on your device and in your iCloud."
-        INFOPLIST_KEY_NSCameraUsageDescription: "Normal People uses the camera for photos, videos, and document scans of your elder's memories."
-        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Normal People can attach photos from your library to a captured memory."
-        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Normal People transcribes audio on device so you can search what was said."
+        GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: App/NormalPeople.entitlements
         TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen:
+          {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - audio
+        NSMicrophoneUsageDescription: "Normal People records audio of your elder's stories. Audio stays on your device and in your iCloud."
+        NSCameraUsageDescription: "Normal People uses the camera for photos, videos, and document scans of your elder's memories."
+        NSPhotoLibraryUsageDescription: "Normal People can attach photos from your library to a captured memory."
+        NSSpeechRecognitionUsageDescription: "Normal People transcribes audio on device so you can search what was said."
+        CFBundleURLTypes:
+          - CFBundleURLName: com.linhangren.NormalPeople
+            CFBundleURLSchemes:
+              - normalpeople
     entitlements:
       path: App/NormalPeople.entitlements
       properties:
@@ -50,3 +64,17 @@ targets:
           - iCloud.com.linhangren.NormalPeople
         com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)com.linhangren.NormalPeople
         aps-environment: development
+
+  NormalPeopleWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.linhangren.NormalPeople.Widgets
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Widgets/Info.plist
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"

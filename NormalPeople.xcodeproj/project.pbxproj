@@ -8,13 +8,18 @@
 
 /* Begin PBXBuildFile section */
 		14A90741F3D6C8F3FCA1801A /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67CA5BA328F07647249483C9 /* HomeView.swift */; };
+		22CD46BA06987CF0E9606BAD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94768FEDC88FC4B584D2C7AD /* RootView.swift */; };
 		25CE4D5C24810EFBC7DEBD89 /* Response.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93BC311C2894693A3215D716 /* Response.swift */; };
 		460BF9ED1CA8C6DBAF5A345E /* prompts.json in Resources */ = {isa = PBXBuildFile; fileRef = 8F925C6ED9D03B5602CB8112 /* prompts.json */; };
 		5A8754E4AD846DC6F4F35D53 /* AppModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846EFC4F5330192AFBC8BF43 /* AppModelContainer.swift */; };
 		5BAA1C381D705AAACE287D59 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9BACCCF72D06498A2DC42EF /* Enums.swift */; };
+		65BE368EF206B336ED0DB23A /* PromptSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D602B0664ED8EE520096F1BA /* PromptSeeder.swift */; };
+		73514791AFBA721AC599F887 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A9AFB76FEB933BE4EB8CAA5 /* MainTabView.swift */; };
 		87587FB16B14B2ADA01E3CE8 /* NormalPeopleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299AE9B5040317EFEEA8C371 /* NormalPeopleApp.swift */; };
 		94F43E20606B5ED6EDADC7DC /* PromptTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9830D4BF6EC6ED2CA1B963 /* PromptTemplate.swift */; };
 		B0D19E70202ECF0DE7CFF516 /* Subject.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007891AD76F51FA627932B8 /* Subject.swift */; };
+		BA3451A119A875B6E2AB812F /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45B6563F5CC8F6326D20EA7 /* OnboardingView.swift */; };
+		C04918D31006572C6561A6F5 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C13E7983854D796A55F36DE /* SettingsView.swift */; };
 		CCB3556CC9B73CDAE0BC0792 /* Media.swift in Sources */ = {isa = PBXBuildFile; fileRef = D627DF26486950C0521D10C2 /* Media.swift */; };
 		E3E80C241138C3F109EBD344 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58AA92EE42F5961B0BB22A4C /* Session.swift */; };
 		E8F7507E5F17A0BD0074599B /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = A364296DEB2A1DE1CC90D85F /* Tag.swift */; };
@@ -22,17 +27,22 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1A9AFB76FEB933BE4EB8CAA5 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		1D4AE75CB93E0795E1E69130 /* NormalPeople.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NormalPeople.entitlements; sourceTree = "<group>"; };
 		299AE9B5040317EFEEA8C371 /* NormalPeopleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NormalPeopleApp.swift; sourceTree = "<group>"; };
+		4C13E7983854D796A55F36DE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		58AA92EE42F5961B0BB22A4C /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
 		67CA5BA328F07647249483C9 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		846EFC4F5330192AFBC8BF43 /* AppModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelContainer.swift; sourceTree = "<group>"; };
 		8F925C6ED9D03B5602CB8112 /* prompts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = prompts.json; sourceTree = "<group>"; };
 		91C294B807176AC812F4CC9E /* NormalPeople.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NormalPeople.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		93BC311C2894693A3215D716 /* Response.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Response.swift; sourceTree = "<group>"; };
+		94768FEDC88FC4B584D2C7AD /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		9E9830D4BF6EC6ED2CA1B963 /* PromptTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptTemplate.swift; sourceTree = "<group>"; };
 		A364296DEB2A1DE1CC90D85F /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		A9BACCCF72D06498A2DC42EF /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
+		C45B6563F5CC8F6326D20EA7 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		D602B0664ED8EE520096F1BA /* PromptSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSeeder.swift; sourceTree = "<group>"; };
 		D627DF26486950C0521D10C2 /* Media.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Media.swift; sourceTree = "<group>"; };
 		DBCEF8255CCC659E7622C39D /* EngineState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineState.swift; sourceTree = "<group>"; };
 		F007891AD76F51FA627932B8 /* Subject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Subject.swift; sourceTree = "<group>"; };
@@ -51,6 +61,7 @@
 			isa = PBXGroup;
 			children = (
 				846EFC4F5330192AFBC8BF43 /* AppModelContainer.swift */,
+				D602B0664ED8EE520096F1BA /* PromptSeeder.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -59,6 +70,10 @@
 			isa = PBXGroup;
 			children = (
 				67CA5BA328F07647249483C9 /* HomeView.swift */,
+				1A9AFB76FEB933BE4EB8CAA5 /* MainTabView.swift */,
+				C45B6563F5CC8F6326D20EA7 /* OnboardingView.swift */,
+				94768FEDC88FC4B584D2C7AD /* RootView.swift */,
+				4C13E7983854D796A55F36DE /* SettingsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -182,11 +197,16 @@
 				F9254B1A410324AD808CEBD0 /* EngineState.swift in Sources */,
 				5BAA1C381D705AAACE287D59 /* Enums.swift in Sources */,
 				14A90741F3D6C8F3FCA1801A /* HomeView.swift in Sources */,
+				73514791AFBA721AC599F887 /* MainTabView.swift in Sources */,
 				CCB3556CC9B73CDAE0BC0792 /* Media.swift in Sources */,
 				87587FB16B14B2ADA01E3CE8 /* NormalPeopleApp.swift in Sources */,
+				BA3451A119A875B6E2AB812F /* OnboardingView.swift in Sources */,
+				65BE368EF206B336ED0DB23A /* PromptSeeder.swift in Sources */,
 				94F43E20606B5ED6EDADC7DC /* PromptTemplate.swift in Sources */,
 				25CE4D5C24810EFBC7DEBD89 /* Response.swift in Sources */,
+				22CD46BA06987CF0E9606BAD /* RootView.swift in Sources */,
 				E3E80C241138C3F109EBD344 /* Session.swift in Sources */,
+				C04918D31006572C6561A6F5 /* SettingsView.swift in Sources */,
 				B0D19E70202ECF0DE7CFF516 /* Subject.swift in Sources */,
 				E8F7507E5F17A0BD0074599B /* Tag.swift in Sources */,
 			);

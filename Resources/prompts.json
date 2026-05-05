@@ -1,19 +1,205 @@
 {
   "version": 1,
-  "note": "Placeholder taxonomy. Real entries fill in at Milestone 4. Schema must match PromptTemplate fields in Models/PromptTemplate.swift.",
+  "note": "Seed taxonomy. Drawn from task_taxonomy.md. Full content + per-theme balance fills in at M4. Schema must match Models/PromptTemplate.swift.",
   "prompts": [
     {
-      "id": "00000000-0000-0000-0000-000000000001",
+      "id": "11111111-0000-0000-0000-000000000001",
       "text": "What was the name of the street you grew up on?",
-      "depth": "quick",
-      "modality": "text",
-      "theme": "childhood",
-      "culturalContext": "universal",
-      "estimatedSeconds": 30,
-      "isAnchor": false,
-      "isHeavy": false,
-      "isUserAuthored": false,
-      "locale": "en"
+      "depth": "quick", "modality": "text", "theme": "childhood",
+      "culturalContext": "universal", "estimatedSeconds": 30,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000002",
+      "text": "What did your mother call you when she was angry?",
+      "depth": "quick", "modality": "text", "theme": "childhood",
+      "culturalContext": "universal", "estimatedSeconds": 30,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000003",
+      "text": "Tell me about the house you grew up in. Walk me through it room by room.",
+      "depth": "medium", "modality": "audio", "theme": "childhood",
+      "culturalContext": "universal", "estimatedSeconds": 240,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000004",
+      "text": "Walk me through one full day in your life when you were 12.",
+      "depth": "deep", "modality": "video", "theme": "childhood",
+      "culturalContext": "universal", "estimatedSeconds": 1200,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+
+    {
+      "id": "22222222-0000-0000-0000-000000000001",
+      "text": "What is your mother's maiden name?",
+      "depth": "quick", "modality": "text", "theme": "family",
+      "culturalContext": "western", "estimatedSeconds": 30,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "22222222-0000-0000-0000-000000000002",
+      "text": "外婆叫什么名字?",
+      "depth": "quick", "modality": "text", "theme": "family",
+      "culturalContext": "asian_chinese", "estimatedSeconds": 30,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "zh"
+    },
+    {
+      "id": "22222222-0000-0000-0000-000000000003",
+      "text": "Tell me about the day your first child was born.",
+      "depth": "deep", "modality": "video", "theme": "family",
+      "culturalContext": "universal", "estimatedSeconds": 1200,
+      "isAnchor": true, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "22222222-0000-0000-0000-000000000004",
+      "text": "Tell me about leaving the 老家. How old were you, what do you remember?",
+      "depth": "deep", "modality": "audio", "theme": "family",
+      "culturalContext": "asian_chinese", "estimatedSeconds": 1200,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "zh"
+    },
+
+    {
+      "id": "33333333-0000-0000-0000-000000000001",
+      "text": "What was your first job?",
+      "depth": "quick", "modality": "text", "theme": "career",
+      "culturalContext": "universal", "estimatedSeconds": 30,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "33333333-0000-0000-0000-000000000002",
+      "text": "下乡是什么时候去的?那段时间是怎么过的?",
+      "depth": "deep", "modality": "video", "theme": "career",
+      "culturalContext": "asian_chinese", "estimatedSeconds": 1200,
+      "isAnchor": false, "isHeavy": true, "isUserAuthored": false, "locale": "zh"
+    },
+
+    {
+      "id": "44444444-0000-0000-0000-000000000001",
+      "text": "Do you believe in God? Has that changed?",
+      "depth": "quick", "modality": "text", "theme": "beliefs",
+      "culturalContext": "western", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "44444444-0000-0000-0000-000000000002",
+      "text": "What do you think happens after we die?",
+      "depth": "medium", "modality": "audio", "theme": "beliefs",
+      "culturalContext": "universal", "estimatedSeconds": 300,
+      "isAnchor": false, "isHeavy": true, "isUserAuthored": false, "locale": "en"
+    },
+
+    {
+      "id": "55555555-0000-0000-0000-000000000001",
+      "text": "Take a photo of what's on the table tonight and ask Mom what it reminds her of.",
+      "depth": "quick", "modality": "photo", "theme": "food",
+      "culturalContext": "universal", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "55555555-0000-0000-0000-000000000002",
+      "text": "妈妈以前最拿手的菜是什么?",
+      "depth": "medium", "modality": "audio", "theme": "food",
+      "culturalContext": "asian_chinese", "estimatedSeconds": 300,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "zh"
+    },
+    {
+      "id": "55555555-0000-0000-0000-000000000003",
+      "text": "一起包饺子, and record her telling you the steps as you go.",
+      "depth": "deep", "modality": "video", "theme": "food",
+      "culturalContext": "asian_chinese", "estimatedSeconds": 1800,
+      "isAnchor": true, "isHeavy": false, "isUserAuthored": false, "locale": "zh"
+    },
+
+    {
+      "id": "66666666-0000-0000-0000-000000000001",
+      "text": "Photograph the view from her kitchen window. Ask what it looked like 30 years ago.",
+      "depth": "quick", "modality": "photo", "theme": "places",
+      "culturalContext": "universal", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "66666666-0000-0000-0000-000000000002",
+      "text": "老家是什么样的?",
+      "depth": "medium", "modality": "audio", "theme": "places",
+      "culturalContext": "asian_chinese", "estimatedSeconds": 300,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "zh"
+    },
+
+    {
+      "id": "77777777-0000-0000-0000-000000000001",
+      "text": "How did you and Dad meet?",
+      "depth": "quick", "modality": "text", "theme": "relationships",
+      "culturalContext": "universal", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "77777777-0000-0000-0000-000000000002",
+      "text": "Tell me the full story of how you and Dad got together, from first sight to wedding.",
+      "depth": "deep", "modality": "audio", "theme": "relationships",
+      "culturalContext": "universal", "estimatedSeconds": 1200,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+
+    {
+      "id": "88888888-0000-0000-0000-000000000001",
+      "text": "What is one thing you would tell your 25 year old self?",
+      "depth": "quick", "modality": "text", "theme": "advice",
+      "culturalContext": "universal", "estimatedSeconds": 30,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "88888888-0000-0000-0000-000000000002",
+      "text": "Sit down and tell me the five things you most want me to remember after you are gone.",
+      "depth": "deep", "modality": "video", "theme": "advice",
+      "culturalContext": "universal", "estimatedSeconds": 900,
+      "isAnchor": true, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+
+    {
+      "id": "99999999-0000-0000-0000-000000000001",
+      "text": "Walk me through your morning, in order, in detail.",
+      "depth": "medium", "modality": "audio", "theme": "daily_life",
+      "culturalContext": "universal", "estimatedSeconds": 180,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "99999999-0000-0000-0000-000000000002",
+      "text": "Photograph one object on her dresser and ask the story.",
+      "depth": "quick", "modality": "photo", "theme": "daily_life",
+      "culturalContext": "universal", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+
+    {
+      "id": "aaaaaaaa-0000-0000-0000-000000000001",
+      "text": "What is one small thing you wish you had done differently?",
+      "depth": "quick", "modality": "text", "theme": "regrets",
+      "culturalContext": "universal", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": true, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "aaaaaaaa-0000-0000-0000-000000000002",
+      "text": "Tell me about a regret that has stayed with you, only as much as you want to share.",
+      "depth": "deep", "modality": "audio", "theme": "regrets",
+      "culturalContext": "universal", "estimatedSeconds": 900,
+      "isAnchor": false, "isHeavy": true, "isUserAuthored": false, "locale": "en"
+    },
+
+    {
+      "id": "bbbbbbbb-0000-0000-0000-000000000001",
+      "text": "What is one thing you hope for me?",
+      "depth": "quick", "modality": "text", "theme": "hopes",
+      "culturalContext": "universal", "estimatedSeconds": 60,
+      "isAnchor": false, "isHeavy": false, "isUserAuthored": false, "locale": "en"
+    },
+    {
+      "id": "bbbbbbbb-0000-0000-0000-000000000002",
+      "text": "Sit down and record a message for your great grandchild who has not been born yet.",
+      "depth": "deep", "modality": "video", "theme": "hopes",
+      "culturalContext": "universal", "estimatedSeconds": 900,
+      "isAnchor": true, "isHeavy": false, "isUserAuthored": false, "locale": "en"
     }
   ]
 }

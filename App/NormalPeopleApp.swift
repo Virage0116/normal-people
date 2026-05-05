@@ -11,7 +11,7 @@ struct NormalPeopleApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView()
         }
         .modelContainer(container)
     }

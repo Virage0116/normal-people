@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "note": "Placeholder taxonomy. Real entries fill in at Milestone 4. Schema must match PromptTemplate fields in Models/PromptTemplate.swift.",
+  "prompts": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "text": "What was the name of the street you grew up on?",
+      "depth": "quick",
+      "modality": "text",
+      "theme": "childhood",
+      "culturalContext": "universal",
+      "estimatedSeconds": 30,
+      "isAnchor": false,
+      "isHeavy": false,
+      "isUserAuthored": false,
+      "locale": "en"
+    }
+  ]
+}

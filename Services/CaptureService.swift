@@ -149,6 +149,53 @@ enum CaptureService {
         return response
     }
 
+    // Saves a recorded video file (typically dropped in tmp by
+    // UIImagePickerController) as the original media for a new Response.
+    // The file is moved, not copied or recompressed, to honor the
+    // "originals are sacred" rule.
+    @discardableResult
+    static func saveVideo(
+        subject: Subject,
+        sourceURL: URL,
+        prompt: PromptTemplate? = nil,
+        customPromptText: String? = nil,
+        context: ModelContext
+    ) async throws -> Response {
+        let session = ensureSession(for: subject, context: context)
+        let response = Response(
+            session: session,
+            subjectId: subject.id,
+            modality: .video,
+            promptTemplateId: prompt?.id,
+            customPromptText: customPromptText
+        )
+        context.insert(response)
+
+        let ext = sourceURL.pathExtension.isEmpty ? "mov" : sourceURL.pathExtension
+        let url = try MediaStore.moveOriginal(from: sourceURL, for: response.id, ext: ext)
+        let size = (try? MediaStore.fileSize(of: url)) ?? 0
+        let checksum = (try? MediaStore.sha256(of: url)) ?? ""
+        let duration = await MediaStore.mediaDuration(at: url)
+        let dims = await MediaStore.videoDimensions(at: url)
+
+        let media = Media(
+            response: response,
+            kind: .video,
+            localPath: MediaStore.relativePath(for: url),
+            mimeType: ext.lowercased() == "mp4" ? "video/mp4" : "video/quicktime",
+            fileSizeBytes: size,
+            checksum: checksum,
+            capturedAt: Date(),
+            isOriginal: true
+        )
+        media.durationSec = duration
+        media.width = dims?.width
+        media.height = dims?.height
+        context.insert(media)
+        try context.save()
+        return response
+    }
+
     // Saves a multi page document scan as one Response with N Media rows.
     @discardableResult
     static func saveScan(

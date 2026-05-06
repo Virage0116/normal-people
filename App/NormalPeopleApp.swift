@@ -24,6 +24,7 @@ struct NormalPeopleApp: App {
         // normalpeople://capture/text
         // normalpeople://capture/photo
         // normalpeople://capture/scan
+        // normalpeople://capture/video
         guard url.scheme == "normalpeople" else { return }
         if url.host == "capture" {
             let action = url.pathComponents.dropFirst().first ?? ""
@@ -32,6 +33,7 @@ struct NormalPeopleApp: App {
             case "text":  router.requestTextCapture()
             case "photo": router.requestPhotoCapture()
             case "scan":  router.requestScanCapture()
+            case "video": router.requestVideoCapture()
             default:      router.requestAudioCapture()
             }
         } else {
@@ -41,6 +43,7 @@ struct NormalPeopleApp: App {
             else if combined.contains("text") { router.requestTextCapture() }
             else if combined.contains("photo") { router.requestPhotoCapture() }
             else if combined.contains("scan") { router.requestScanCapture() }
+            else if combined.contains("video") { router.requestVideoCapture() }
         }
     }
 }

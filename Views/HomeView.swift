@@ -13,6 +13,7 @@ struct HomeView: View {
     @State private var showTextCapture = false
     @State private var showPhotoCapture = false
     @State private var showScanCapture = false
+    @State private var showVideoCapture = false
     @State private var showModalityWheel = false
     @State private var pendingPromptText: String? = nil
     @State private var detailResponse: Response? = nil
@@ -86,11 +87,23 @@ struct HomeView: View {
                 )
             }
         }
+        .sheet(isPresented: $showVideoCapture, onDismiss: {
+            pendingPromptText = nil
+        }) {
+            if let subject = subjects.first {
+                VideoCaptureView(
+                    subject: subject,
+                    promptText: pendingPromptText,
+                    customPromptText: pendingPromptText
+                )
+            }
+        }
         .confirmationDialog("Capture", isPresented: $showModalityWheel, titleVisibility: .visible) {
             Button("Audio") { showAudioCapture = true }
             Button("Text") { showTextCapture = true }
             Button("Photo") { showPhotoCapture = true }
             Button("Scan a document") { showScanCapture = true }
+            Button("Video") { showVideoCapture = true }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Pick a modality. Tap CAPTURE NOW for audio.")
@@ -305,6 +318,9 @@ struct HomeView: View {
         case .openScanCapture:
             pendingPromptText = nil
             showScanCapture = true
+        case .openVideoCapture:
+            pendingPromptText = nil
+            showVideoCapture = true
         }
         router.clear()
     }

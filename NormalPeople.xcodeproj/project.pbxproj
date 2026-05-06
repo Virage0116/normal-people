@@ -25,6 +25,7 @@
 		7422BE4DBC8CF5946C6630EF /* CaptureWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6C17CF2DBF332AEF7F2BC3C /* CaptureWidget.swift */; };
 		8041754569F662F88BEE9EFC /* ResponseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA085B08E96C42D447187FD6 /* ResponseDetailView.swift */; };
 		87587FB16B14B2ADA01E3CE8 /* NormalPeopleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299AE9B5040317EFEEA8C371 /* NormalPeopleApp.swift */; };
+		878B0935208B7D4BD7509CE5 /* VideoCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0A128193C15F422CEF95E6 /* VideoCaptureView.swift */; };
 		94F43E20606B5ED6EDADC7DC /* PromptTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9830D4BF6EC6ED2CA1B963 /* PromptTemplate.swift */; };
 		A3A032A8EE94A212394695B4 /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BAD20AB0730BBF4372F059E /* AudioRecorder.swift */; };
 		AB071C7F6C5D0016F06CBDB2 /* NormalPeopleWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 91DA4553C7F6DAE6015B6A2F /* NormalPeopleWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -96,6 +97,7 @@
 		D627DF26486950C0521D10C2 /* Media.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Media.swift; sourceTree = "<group>"; };
 		DBCEF8255CCC659E7622C39D /* EngineState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineState.swift; sourceTree = "<group>"; };
 		DF8CC6C29E2EAE7E09AA2E4C /* PhotoCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCaptureView.swift; sourceTree = "<group>"; };
+		EF0A128193C15F422CEF95E6 /* VideoCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCaptureView.swift; sourceTree = "<group>"; };
 		F007891AD76F51FA627932B8 /* Subject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Subject.swift; sourceTree = "<group>"; };
 		F1AA3AEE9B83EC1E88AE4360 /* CaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureService.swift; sourceTree = "<group>"; };
 		F6C17CF2DBF332AEF7F2BC3C /* CaptureWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureWidget.swift; sourceTree = "<group>"; };
@@ -139,6 +141,7 @@
 				BA1B0A44DE80EE500A79A1CB /* ScanCaptureView.swift */,
 				4C13E7983854D796A55F36DE /* SettingsView.swift */,
 				20F98BE65EBC4E938B93F62F /* TextCaptureView.swift */,
+				EF0A128193C15F422CEF95E6 /* VideoCaptureView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -331,6 +334,7 @@
 				B0D19E70202ECF0DE7CFF516 /* Subject.swift in Sources */,
 				E8F7507E5F17A0BD0074599B /* Tag.swift in Sources */,
 				E1C3002562EAEB56CDA7AB4C /* TextCaptureView.swift in Sources */,
+				878B0935208B7D4BD7509CE5 /* VideoCaptureView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -418,7 +422,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -497,7 +501,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

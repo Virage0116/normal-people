@@ -46,6 +46,11 @@ enum MediaStore {
     }
 
     static func audioDuration(at url: URL) async -> Double? {
+        await mediaDuration(at: url)
+    }
+
+    // Works for any AVAsset backed file (audio or video).
+    static func mediaDuration(at url: URL) async -> Double? {
         let asset = AVURLAsset(url: url)
         do {
             let duration = try await asset.load(.duration)
@@ -54,6 +59,39 @@ enum MediaStore {
         } catch {
             return nil
         }
+    }
+
+    static func videoDimensions(at url: URL) async -> (width: Int, height: Int)? {
+        let asset = AVURLAsset(url: url)
+        do {
+            let tracks = try await asset.loadTracks(withMediaType: .video)
+            guard let track = tracks.first else { return nil }
+            let size = try await track.load(.naturalSize)
+            let transform = try await track.load(.preferredTransform)
+            let applied = size.applying(transform)
+            let w = Int(abs(applied.width))
+            let h = Int(abs(applied.height))
+            guard w > 0, h > 0 else { return nil }
+            return (w, h)
+        } catch {
+            return nil
+        }
+    }
+
+    // Moves a file (typically from tmp) into the canonical
+    // original.{ext} slot for a response.
+    @discardableResult
+    static func moveOriginal(from src: URL, for responseId: UUID, ext: String) throws -> URL {
+        let dir = mediaDirectory(for: responseId)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let dst = originalURL(for: responseId, ext: ext)
+        if FileManager.default.fileExists(atPath: dst.path) {
+            try FileManager.default.removeItem(at: dst)
+        }
+        try FileManager.default.moveItem(at: src, to: dst)
+        // moveItem does not apply the file protection class, so set it now.
+        try (dst as NSURL).setResourceValue(URLFileProtection.complete, forKey: .fileProtectionKey)
+        return dst
     }
 
     static func deleteMedia(for responseId: UUID) {

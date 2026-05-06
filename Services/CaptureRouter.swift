@@ -13,6 +13,7 @@ final class CaptureRouter: ObservableObject {
         case openTextCapture
         case openPhotoCapture
         case openScanCapture
+        case openVideoCapture
     }
 
     @Published var pending: PendingAction?
@@ -31,6 +32,10 @@ final class CaptureRouter: ObservableObject {
 
     func requestScanCapture() {
         pending = .openScanCapture
+    }
+
+    func requestVideoCapture() {
+        pending = .openVideoCapture
     }
 
     func clear() {

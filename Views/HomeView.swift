@@ -137,7 +137,7 @@ struct HomeView: View {
                 } label: {
                     Image(systemName: "mic.circle.fill")
                         .font(.system(size: 36))
-                        .foregroundStyle(composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? .secondary : .red)
+                        .foregroundStyle(composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.secondary : Color.red)
                 }
                 .disabled(composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .accessibilityLabel("Ask now, audio")

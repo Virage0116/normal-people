@@ -23,7 +23,6 @@ struct NormalPeopleApp: App {
         // normalpeople://capture/audio
         // normalpeople://capture/text
         guard url.scheme == "normalpeople" else { return }
-        let path = url.host ?? "" + url.path
         if url.host == "capture" {
             let action = url.pathComponents.dropFirst().first ?? ""
             switch action {
@@ -33,8 +32,9 @@ struct NormalPeopleApp: App {
             }
         } else {
             // tolerate normalpeople://capture-audio style
-            if path.contains("audio") { router.requestAudioCapture() }
-            else if path.contains("text") { router.requestTextCapture() }
+            let combined = (url.host ?? "") + url.path
+            if combined.contains("audio") { router.requestAudioCapture() }
+            else if combined.contains("text") { router.requestTextCapture() }
         }
     }
 }

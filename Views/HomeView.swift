@@ -7,6 +7,9 @@ struct HomeView: View {
 
     @Query private var subjects: [Subject]
     @Query(sort: \Response.createdAt, order: .reverse) private var responses: [Response]
+    @Query(
+        sort: [SortDescriptor(\Tag.activeFrom, order: .reverse), SortDescriptor(\Tag.createdAt, order: .reverse)]
+    ) private var allTags: [Tag]
 
     @State private var composerText: String = ""
     @State private var showAudioCapture = false
@@ -15,6 +18,9 @@ struct HomeView: View {
     @State private var showScanCapture = false
     @State private var showVideoCapture = false
     @State private var showModalityWheel = false
+    @State private var showNewThemeSheet = false
+    @State private var newThemeInitialName: String = ""
+    @State private var detailTag: Tag? = nil
     @State private var pendingPromptText: String? = nil
     @State private var detailResponse: Response? = nil
 
@@ -25,6 +31,7 @@ struct HomeView: View {
                 Divider()
                 ScrollView {
                     VStack(spacing: 24) {
+                        themesStrip
                         captureNowButton
                         composer
                         if responses.isEmpty {
@@ -98,6 +105,16 @@ struct HomeView: View {
                 )
             }
         }
+        .sheet(isPresented: $showNewThemeSheet) {
+            NewThemeSheet(initialName: newThemeInitialName) { _ in
+                newThemeInitialName = ""
+            }
+        }
+        .sheet(item: $detailTag) { tag in
+            NavigationStack {
+                ThemeDetailView(tag: tag)
+            }
+        }
         .confirmationDialog("Capture", isPresented: $showModalityWheel, titleVisibility: .visible) {
             Button("Audio") { showAudioCapture = true }
             Button("Text") { showTextCapture = true }
@@ -132,6 +149,55 @@ struct HomeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal)
         .padding(.vertical, 12)
+    }
+
+    private var activeCustomThemes: [Tag] {
+        let now = Date()
+        return allTags.filter { tag in
+            guard tag.kind == .custom else { return false }
+            if let from = tag.activeFrom, from > now { return false }
+            if let until = tag.activeUntil, until < now { return false }
+            return true
+        }
+    }
+
+    private var themesStrip: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(activeCustomThemes) { tag in
+                    Button {
+                        detailTag = tag
+                    } label: {
+                        Text(tag.label)
+                            .font(.callout).bold()
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(
+                                Capsule().fill(Color.accentColor.opacity(0.15))
+                            )
+                            .overlay(
+                                Capsule().stroke(Color.accentColor.opacity(0.4), lineWidth: 1)
+                            )
+                            .foregroundStyle(Color.primary)
+                    }
+                    .buttonStyle(.plain)
+                }
+                Button {
+                    newThemeInitialName = ""
+                    showNewThemeSheet = true
+                } label: {
+                    Label("New theme", systemImage: "plus")
+                        .font(.callout)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(
+                            Capsule().stroke(Color.secondary.opacity(0.4), lineWidth: 1)
+                        )
+                        .foregroundStyle(Color.primary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 
     private var captureNowButton: some View {

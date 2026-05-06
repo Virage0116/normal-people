@@ -9,6 +9,8 @@ struct PostCaptureView: View {
 
     @State private var note: String = ""
     @State private var selectedThemes: Set<Theme> = []
+    @State private var selectedCustomTagIds: Set<UUID> = []
+    @State private var customTags: [Tag] = []
     @State private var saveError: String?
 
     private let themeOptions: [Theme] = Theme.allCases
@@ -31,6 +33,20 @@ struct PostCaptureView: View {
             Section("One line note (optional)") {
                 TextField("e.g. kitchen, after lunch, she was tired", text: $note, axis: .vertical)
                     .lineLimit(1...3)
+            }
+
+            if !customTags.isEmpty {
+                Section("Custom themes") {
+                    ForEach(customTags) { tag in
+                        Toggle(tag.label, isOn: Binding(
+                            get: { selectedCustomTagIds.contains(tag.id) },
+                            set: { isOn in
+                                if isOn { selectedCustomTagIds.insert(tag.id) }
+                                else { selectedCustomTagIds.remove(tag.id) }
+                            }
+                        ))
+                    }
+                }
             }
 
             Section("Theme") {
@@ -70,6 +86,16 @@ struct PostCaptureView: View {
         .onAppear {
             note = response.sentimentNote ?? ""
             selectedThemes = Set(response.themes)
+
+            customTags = ThemeService.activeCustomThemes(context: context)
+            let alreadyAttached = Set(response.tags.filter { $0.kind == .custom }.map(\.id))
+            if !alreadyAttached.isEmpty {
+                selectedCustomTagIds = alreadyAttached
+            } else if let mostRecent = customTags.first {
+                // Per build_plan: "Post capture theme tag defaults to most
+                // recently active custom theme."
+                selectedCustomTagIds = [mostRecent.id]
+            }
         }
     }
 
@@ -79,10 +105,12 @@ struct PostCaptureView: View {
 
     private func persist() {
         do {
+            let chosenCustom = customTags.filter { selectedCustomTagIds.contains($0.id) }
             try CaptureService.updateNoteAndThemes(
                 response: response,
                 note: note.trimmingCharacters(in: .whitespacesAndNewlines),
                 themes: Array(selectedThemes),
+                customThemeTags: chosenCustom,
                 context: context
             )
             dismiss()

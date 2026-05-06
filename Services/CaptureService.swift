@@ -81,6 +81,7 @@ enum CaptureService {
         response: Response,
         note: String?,
         themes: [Theme],
+        customThemeTags: [Tag] = [],
         context: ModelContext
     ) throws {
         if let note, !note.isEmpty {
@@ -89,6 +90,12 @@ enum CaptureService {
             response.sentimentNote = nil
         }
         response.themes = themes
+
+        // Replace any existing custom (kind == .custom) tag links with the
+        // provided set. Preserves person/place tags from other flows.
+        let preserved = response.tags.filter { $0.kind != .custom }
+        response.tags = preserved + customThemeTags
+
         try context.save()
     }
 

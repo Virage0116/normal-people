@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import UIKit
 
 @MainActor
 enum CaptureService {
@@ -95,6 +96,108 @@ enum CaptureService {
         MediaStore.deleteMedia(for: response.id)
         context.delete(response)
         try context.save()
+    }
+
+    // Saves a single photo as the original media for a new Response.
+    // The image is stored as JPEG at quality 1.0 to preserve full
+    // resolution. (A future pass can switch to AVCapturePhotoOutput for
+    // byte true camera RAW; v1 considers a max quality JPEG "original".)
+    @discardableResult
+    static func savePhoto(
+        subject: Subject,
+        image: UIImage,
+        prompt: PromptTemplate? = nil,
+        customPromptText: String? = nil,
+        context: ModelContext
+    ) throws -> Response {
+        let session = ensureSession(for: subject, context: context)
+        let response = Response(
+            session: session,
+            subjectId: subject.id,
+            modality: .photo,
+            promptTemplateId: prompt?.id,
+            customPromptText: customPromptText
+        )
+        context.insert(response)
+
+        guard let data = image.jpegData(compressionQuality: 1.0) else {
+            throw NSError(
+                domain: "CaptureService",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "Could not encode photo."]
+            )
+        }
+        let url = try MediaStore.writeOriginal(data, for: response.id, ext: "jpg")
+        let size = (try? MediaStore.fileSize(of: url)) ?? Int64(data.count)
+        let checksum = (try? MediaStore.sha256(of: url)) ?? ""
+        let dims = MediaStore.imageDimensions(at: url)
+
+        let media = Media(
+            response: response,
+            kind: .photo,
+            localPath: MediaStore.relativePath(for: url),
+            mimeType: "image/jpeg",
+            fileSizeBytes: size,
+            checksum: checksum,
+            capturedAt: Date(),
+            isOriginal: true
+        )
+        media.width = dims?.width
+        media.height = dims?.height
+        context.insert(media)
+        try context.save()
+        return response
+    }
+
+    // Saves a multi page document scan as one Response with N Media rows.
+    @discardableResult
+    static func saveScan(
+        subject: Subject,
+        pages: [UIImage],
+        prompt: PromptTemplate? = nil,
+        customPromptText: String? = nil,
+        context: ModelContext
+    ) throws -> Response {
+        guard !pages.isEmpty else {
+            throw NSError(
+                domain: "CaptureService",
+                code: 2,
+                userInfo: [NSLocalizedDescriptionKey: "No scanned pages."]
+            )
+        }
+        let session = ensureSession(for: subject, context: context)
+        let response = Response(
+            session: session,
+            subjectId: subject.id,
+            modality: .scan,
+            promptTemplateId: prompt?.id,
+            customPromptText: customPromptText
+        )
+        context.insert(response)
+
+        for (idx, page) in pages.enumerated() {
+            guard let data = page.jpegData(compressionQuality: 1.0) else { continue }
+            let url = try MediaStore.writeOriginalPage(data, for: response.id, pageIndex: idx, ext: "jpg")
+            let size = (try? MediaStore.fileSize(of: url)) ?? Int64(data.count)
+            let checksum = (try? MediaStore.sha256(of: url)) ?? ""
+            let dims = MediaStore.imageDimensions(at: url)
+
+            let media = Media(
+                response: response,
+                kind: .scan,
+                localPath: MediaStore.relativePath(for: url),
+                mimeType: "image/jpeg",
+                fileSizeBytes: size,
+                checksum: checksum,
+                capturedAt: Date(),
+                isOriginal: true
+            )
+            media.width = dims?.width
+            media.height = dims?.height
+            context.insert(media)
+        }
+        try context.save()
+        return response
     }
 
     // MARK: - Helpers

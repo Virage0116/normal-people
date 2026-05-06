@@ -1,6 +1,8 @@
 import Foundation
 import CryptoKit
 import AVFoundation
+import ImageIO
+import UIKit
 
 // File layout per data_model.md:
 //   AppContainer/Documents/Media/{responseId}/original.{ext}
@@ -57,5 +59,38 @@ enum MediaStore {
     static func deleteMedia(for responseId: UUID) {
         let dir = mediaDirectory(for: responseId)
         try? FileManager.default.removeItem(at: dir)
+    }
+
+    // Writes raw bytes to the canonical original.{ext} path, creating the
+    // per-response directory. Returns the absolute URL.
+    @discardableResult
+    static func writeOriginal(_ data: Data, for responseId: UUID, ext: String) throws -> URL {
+        let dir = mediaDirectory(for: responseId)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let url = originalURL(for: responseId, ext: ext)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        return url
+    }
+
+    // For multi-page captures (e.g. document scans). Page index is zero based.
+    @discardableResult
+    static func writeOriginalPage(_ data: Data, for responseId: UUID, pageIndex: Int, ext: String) throws -> URL {
+        let dir = mediaDirectory(for: responseId)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let name = String(format: "original_page_%02d", pageIndex)
+        let url = dir.appendingPathComponent(name).appendingPathExtension(ext)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        return url
+    }
+
+    // Reads pixel dimensions without decoding the full image.
+    static func imageDimensions(at url: URL) -> (width: Int, height: Int)? {
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+              let w = props[kCGImagePropertyPixelWidth] as? Int,
+              let h = props[kCGImagePropertyPixelHeight] as? Int else {
+            return nil
+        }
+        return (w, h)
     }
 }

@@ -11,6 +11,9 @@ struct HomeView: View {
     @State private var composerText: String = ""
     @State private var showAudioCapture = false
     @State private var showTextCapture = false
+    @State private var showPhotoCapture = false
+    @State private var showScanCapture = false
+    @State private var showModalityWheel = false
     @State private var pendingPromptText: String? = nil
     @State private var detailResponse: Response? = nil
 
@@ -61,6 +64,37 @@ struct HomeView: View {
                 }
             }
         }
+        .sheet(isPresented: $showPhotoCapture, onDismiss: {
+            pendingPromptText = nil
+        }) {
+            if let subject = subjects.first {
+                PhotoCaptureView(
+                    subject: subject,
+                    promptText: pendingPromptText,
+                    customPromptText: pendingPromptText
+                )
+            }
+        }
+        .sheet(isPresented: $showScanCapture, onDismiss: {
+            pendingPromptText = nil
+        }) {
+            if let subject = subjects.first {
+                ScanCaptureView(
+                    subject: subject,
+                    promptText: pendingPromptText,
+                    customPromptText: pendingPromptText
+                )
+            }
+        }
+        .confirmationDialog("Capture", isPresented: $showModalityWheel, titleVisibility: .visible) {
+            Button("Audio") { showAudioCapture = true }
+            Button("Text") { showTextCapture = true }
+            Button("Photo") { showPhotoCapture = true }
+            Button("Scan a document") { showScanCapture = true }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Pick a modality. Tap CAPTURE NOW for audio.")
+        }
         .sheet(item: $detailResponse) { r in
             NavigationStack {
                 ResponseDetailView(response: r)
@@ -106,7 +140,7 @@ struct HomeView: View {
                                 .foregroundStyle(.white)
                         }
                     )
-                Text("Tap to start audio")
+                Text("Tap for audio. Long press for more.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -114,6 +148,13 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Capture now, audio")
+        .accessibilityHint("Long press to choose photo, scan, or text.")
+        .simultaneousGesture(
+            LongPressGesture(minimumDuration: 0.4).onEnded { _ in
+                pendingPromptText = nil
+                showModalityWheel = true
+            }
+        )
     }
 
     private var composer: some View {
@@ -258,6 +299,12 @@ struct HomeView: View {
         case .openTextCapture:
             pendingPromptText = nil
             showTextCapture = true
+        case .openPhotoCapture:
+            pendingPromptText = nil
+            showPhotoCapture = true
+        case .openScanCapture:
+            pendingPromptText = nil
+            showScanCapture = true
         }
         router.clear()
     }

@@ -11,6 +11,8 @@ final class CaptureRouter: ObservableObject {
     enum PendingAction: Equatable {
         case openAudioCapture
         case openTextCapture
+        case openPhotoCapture
+        case openScanCapture
     }
 
     @Published var pending: PendingAction?
@@ -21,6 +23,14 @@ final class CaptureRouter: ObservableObject {
 
     func requestTextCapture() {
         pending = .openTextCapture
+    }
+
+    func requestPhotoCapture() {
+        pending = .openPhotoCapture
+    }
+
+    func requestScanCapture() {
+        pending = .openScanCapture
     }
 
     func clear() {
